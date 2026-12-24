@@ -13,16 +13,16 @@ if (missing.length) {
   process.exitCode = 1;
 }
 
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let checked = 0;
 for (const match of scripts) {
   const attrs = match[1] || "";
   const body = match[2] || "";
-  if (/\\bsrc\\s*=/.test(attrs) || !body.trim()) continue;
+  if (/\bsrc\s*=/.test(attrs) || !body.trim()) continue;
   try {
     new vm.Script(body, { filename: `index.inline-${++checked}.js` });
   } catch (error) {
-    console.error(`Inline script syntax error in block ${checked + 1}: ${error.message}`);
+    console.error(`Inline script syntax error in block ${checked}: ${error.message}`);
     process.exitCode = 1;
   }
 }
